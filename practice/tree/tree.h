@@ -2,6 +2,7 @@
 #define MY_TREE_H
 
 #include<iostream>
+#include<queue>
 #include<vector>
 using namespace std;
 
@@ -9,6 +10,7 @@ struct TreeNode {
     int val;
     TreeNode* lp;
     TreeNode* rp;
+
 
 
     TreeNode(int val) {
@@ -85,6 +87,39 @@ public:
         preOrder(root->rp, res);
 
         return res;
+    }
+
+
+    vector<vector<int>> levelOrderTraversal(TreeNode* root) {
+        vector<vector<int>> res;
+        if(root == nullptr) {
+            return res;
+        }
+        queue<TreeNode*> q;
+
+        q.push(root);
+
+        while(!q.empty()) {
+            int levelSize = q.size();
+            vector<int> temp;
+
+            while(levelSize--) {
+                TreeNode* t = q.front();
+                q.pop();
+                temp.push_back(t->val);
+
+
+                if(t->lp != nullptr) {
+                    q.push(t->lp);
+                }
+                if(t->rp != nullptr) {
+                    q.push(t->rp);
+                }
+            }
+
+            res.push_back(temp);
+        }
+    return res;
     }
 };
 
