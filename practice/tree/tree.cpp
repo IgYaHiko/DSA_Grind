@@ -10,8 +10,10 @@ int main() {
    
 
     tree.createRoot(10);
-    tree.root->lp = new TreeNode(12);
-    tree.root->rp = new TreeNode(20);
+    tree.insertLeft(tree.root, 12);
+    tree.insertRight(tree.root, 20);
+    tree.levelOrderInsertion(tree.root, 23);
+    tree.levelOrderInsertion(tree.root, 33);
     vector<int> in = tree.inorder(tree.root);
     vector<int> post = tree.postOrder(tree.root, postres);
     vector<int> pre = tree.preOrder(tree.root, preRes);

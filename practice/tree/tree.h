@@ -4,6 +4,7 @@
 #include<iostream>
 #include<queue>
 #include<vector>
+#include<unordered_map>
 using namespace std;
 
 struct TreeNode {
@@ -24,6 +25,8 @@ class My_Tree {
 public:
     TreeNode* root;
     static int idx;
+    unordered_map<int, int> infrapost;
+    unordered_map<int, int> infrapre;
 
 
     My_Tree() {
@@ -89,6 +92,33 @@ public:
         return res;
     }
 
+    void insertLeft(TreeNode* root, int val) {
+        if(root == nullptr) {
+            return;
+       } else {
+            if(root->lp == nullptr) {
+                TreeNode* newNode = new TreeNode(val);
+                root->lp = newNode; 
+            }
+        }
+        return;
+
+        
+    }
+
+    void insertRight(TreeNode* root, int val) {
+        if(root == nullptr) {
+            return;
+        } else {
+            if(root->rp == nullptr) {
+                TreeNode* newNode = new TreeNode(val);
+                root->rp = newNode; 
+            }
+        }
+        return;
+
+        
+    }
 
     vector<vector<int>> levelOrderTraversal(TreeNode* root) {
         vector<vector<int>> res;
@@ -121,6 +151,85 @@ public:
         }
     return res;
     }
+
+    void levelOrderInsertion(TreeNode* root, int val) {
+        if(root == nullptr) {
+            return;
+        }
+        queue<TreeNode*> q;
+        q.push(root);
+
+        while(!q.empty()) {
+            TreeNode* t = q.front();
+            q.pop();
+
+            if(t->lp == nullptr) {
+                TreeNode* newNode = new TreeNode(val);
+                t->lp = newNode;
+                return;
+            } else {
+                q.push(t->lp);
+            }
+
+            if(t->rp == nullptr) {
+                TreeNode* newNode = new TreeNode(val);
+                t->rp = newNode;
+                return;
+            } else {
+                q.push(t->rp);
+            }
+        }
+    }
+    // preorder inorder contruction
+    TreeNode* createTreePreorder(vector<int> &pre, int low, int high) {
+        if(low > high) {
+            return nullptr;
+        }
+        TreeNode* newNode = new TreeNode(pre[idx]);
+        idx++;
+        int index = infrapre[newNode->val];
+        newNode->lp = createTreePreorder(pre, low, index-1);
+        newNode->rp = createTreePreorder(pre, index+1, high);
+
+        return newNode;
+
+    }
+    TreeNode* preOrderContruction(vector<int> &inorder, vector<int> &preorder) {
+        for(int i=0; i<inorder.size(); i++) {
+            infrapre[inorder[i]] = i;
+        }
+
+        TreeNode* preTree = createTreePreorder(preorder, 0, inorder.size()-1);
+        return preTree;
+    }
+
+
+    // postorder inorder contruction
+    TreeNode* createTreePostOrder(vector<int> &post, int low, int high) {
+        if(low > high) {
+            return nullptr;
+        }
+        TreeNode* newNode = new TreeNode(post[idx]);
+        idx++;
+        int index = infrapost[newNode->val];
+
+        newNode->rp = createTreePreorder(post, index+1, high);
+        newNode->lp = createTreePreorder(post, low, index-1);
+        
+
+        return newNode;
+
+    }
+    TreeNode* postOrderContruction(vector<int> &inorder, vector<int> &postorder) {
+        for(int i=0; i<inorder.size(); i++) {
+            infrapost[inorder[i]] = i;
+        }
+
+        TreeNode* post_tree = createTreePreorder(postorder, 0, inorder.size()-1);
+        return post_tree;
+    }
+
+
 };
 
 
