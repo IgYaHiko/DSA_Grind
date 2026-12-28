@@ -11,7 +11,7 @@ struct TreeNode {
     int val;
     TreeNode* lp;
     TreeNode* rp;
-
+    
 
 
     TreeNode(int val) {
@@ -27,6 +27,7 @@ public:
     static int idx;
     unordered_map<int, int> infrapost;
     unordered_map<int, int> infrapre;
+    vector<int> preOrderarray;
 
 
     My_Tree() {
@@ -229,6 +230,26 @@ public:
         return post_tree;
     }
 
+     TreeNode* funcBSTPre(vector<int> &preOrder, int low, int high) {
+        if(idx >= preOrder.size()) {
+            return nullptr;
+        }
+
+        if(preOrder[idx] < low || preOrder[idx] > high) {
+            return nullptr;
+        }
+
+        TreeNode* newNode = new TreeNode(preOrder[idx]);
+        idx++;
+
+        newNode->lp = funcBSTPre(preOrder, low, newNode->val-1);
+        newNode->rp = funcBSTPre(preOrder, newNode->val+1, high);
+
+        return newNode;
+    } 
+    TreeNode* bstFromPreorder( vector<int> &preOrderarray) {
+        TreeNode* Root = funcBSTPre(preOrderarray, INT_MIN, INT_MAX);
+    }
 
 };
 
